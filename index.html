@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondSniff™ — Lapsed-Pet Report (Early Access Validation)</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#faf7f2;color:#222}
+  .wrap{max-width:860px;margin:0 auto;padding:24px}
+  .badge{display:inline-block;background:#7c4a12;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;letter-spacing:.04em}
+  h1{font-size:34px;line-height:1.15;margin:14px 0 8px}
+  h2{margin-top:32px}
+  .sub{font-size:18px;color:#444}
+  .card{background:#fff;border:1px solid #e6ddd0;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  button{background:#7c4a12;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer}
+  button.secondary{background:#fff;color:#7c4a12;border:1px solid #7c4a12}
+  input[type=file],input[type=number]{font-size:16px;padding:8px}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;font-size:14px}
+  .big{font-size:30px;font-weight:700}
+  .muted{color:#666;font-size:14px}
+  .email{background:#fffbeF;border:1px dashed #c9a86a;border-radius:10px;padding:14px;white-space:pre-wrap;font-size:15px}
+  footer{margin:40px 0 20px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">EARLY ACCESS — FOUNDING VALIDATION OPEN</span>
+  <div id="thanks"></div>
+  <h1>Your past clients' dogs are overdue. SecondSniff™ brings them back.</h1>
+  <p class="sub">Most dogs need grooming every 4–8 weeks. When a client drifts past their
+  cycle, most groomers never follow up — and that repeat ticket is gone for good.
+  SecondSniff™ works <strong>alongside</strong> Square, MoeGo, DaySmart or paper books:
+  no switch, no new booking system. It finds your overdue pets and runs a polite
+  3-touch "time for a groom?" sequence for you.</p>
+
+  <div class="card">
+    <h2>Step 1 — See your own numbers (free Lapsed-Pet Report)</h2>
+    <p>Upload a CSV with columns: <code>owner,pet,last_groom_date,cycle_weeks,avg_ticket</code>.
+    <strong>Your file is processed in your browser only — nothing is uploaded or stored.</strong></p>
+    <p><input type="file" id="csv" accept=".csv"></p>
+    <p>…or try it instantly: <button class="secondary" id="demoBtn" type="button">Load sample client list</button></p>
+    <label>Default average ticket $ <input type="number" id="ticket" value="85" min="1" style="width:90px"></label>
+    <div id="report"></div>
+  </div>
+
+  <div class="card">
+    <h2>Step 2 — What your clients would receive</h2>
+    <p class="muted">Preview (generated from the report above once you run it):</p>
+    <div class="email" id="preview">Run the report to preview the first reactivation message for your most-overdue pet.</div>
+  </div>
+
+  <div class="card">
+    <h2>Founding offer (validation)</h2>
+    <p><span class="big">$12/mo</span> flat for founding groomers, locked for 12 months, cancel anytime.
+    Email reactivation sequences, monthly lapsed-pet list, rebook reply tracking.
+    One recovered groom pays for months of SecondSniff™.</p>
+    <p><strong>Honest status:</strong> SecondSniff™ is in early-access validation. Founding members are
+    onboarded in order as validation completes; the $1 deposit is refundable in full on request,
+    or automatically if the founding service does not launch. Reserve with the $1 deposit and no
+    subscription billing begins until your service activates. If you start the $12/mo subscription
+    now, billing begins today and your founding rate is locked for 12 months — cancel anytime.</p>
+    <p><a href="https://buy.stripe.com/7sY6oJ2Oc7WkftQ4XcdQQ0G"><button type="button">Reserve my founding slot — pay the $1 refundable deposit</button></a></p>
+    <p><a href="https://buy.stripe.com/bJe00l0G4b8wftQ4XcdQQ0H"><button class="secondary" type="button">Start the $12/mo founding subscription</button></a></p>
+    <p class="muted">Secure checkout is live through Stripe (merchant: JAVA1KIND™, the operator of SecondSniff™): reserve
+    your founding slot with the $1 refundable deposit, or start the $12/mo founding subscription.
+    Prefer email? Reservations and questions: Java1kind@programmer.net</p>
+    <p class="muted"><strong>Name note:</strong> this validation began under the provisional name
+    "GroomLoop". After a brand-clearance review found an established pet-grooming products business
+    using that name, the service was renamed — SecondSniff™ is the same service, same founding terms.</p>
+  </div>
+
+  <footer>
+    <p>© 2026 Devin B. Royal. All Rights Reserved. | SecondSniff™ by JAVA1KIND™</p>
+    <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> ·
+    <a href="subscription-terms.html">Subscription Terms</a> · <a href="refunds.html">Refund and Cancellation Policy</a> ·
+    <a href="mailto:Java1kind@programmer.net">Contact / Support</a></p>
+    <p>SecondSniff™ is an early-access validation service. Demo data is fictional. SecondSniff™ is not booking software.</p>
+  </footer>
+</div>
+<script>
+const demo = [
+ ["Sarah M.","Biscuit","2026-07-18",6,95],["James T.","Pepper","2026-08-02",6,80],
+ ["Alicia R.","Doodlebug","2026-06-27",4,110],["Tom H.","Rex","2026-09-20",8,70],
+ ["Priya K.","Mochi","2026-07-05",6,90],["Dan W.","Sadie","2026-09-28",6,85],
+ ["Maria L.","Coco","2026-08-15",4,105],["Beth S.","Murphy","2026-07-25",8,75],
+ ["Kev O.","Ziggy","2026-10-02",6,80],["Ann P.","Willow","2026-06-10",6,95]
+];
+const TODAY = new Date("2026-10-25T00:00:00");
+function analyze(rows){
+  const defTicket = parseFloat(document.getElementById('ticket').value)||85;
+  const out = rows.map(r=>{
+    const last = new Date(r[2]+"T00:00:00");
+    const due = new Date(last); due.setDate(due.getDate() + (parseInt(r[3])||6)*7);
+    const overdueDays = Math.floor((TODAY - due)/86400000);
+    return {owner:r[0],pet:r[1],last:r[2],cycle:r[3],ticket:parseFloat(r[4])||defTicket,overdueDays};
+  }).filter(x=>x.overdueDays>0).sort((a,b)=>b.overdueDays-a.overdueDays);
+  const lost = out.reduce((s,x)=>s+x.ticket,0);
+  const annual = out.reduce((s,x)=>s + x.ticket*(52/(parseInt(x.cycle)||6)),0);
+  let html = "";
+  if(!out.length){ html = "<p><strong>No overdue pets found</strong> in that list as of 25 Oct 2026. A fully-booked, fully-current book is exactly the case SecondSniff™ is not for.</p>"; }
+  else{
+    html = "<p class='big'>"+out.length+" pets overdue · $"+lost.toLocaleString()+" in immediate rebook value</p>"
+      + "<p class='muted'>If none of these clients ever rebook, the annualized value walking away is about <strong>$"+Math.round(annual).toLocaleString()+"</strong> (ticket × cycles/year, your figures).</p>"
+      + "<table><tr><th>Pet</th><th>Owner</th><th>Last groom</th><th>Cycle</th><th>Days overdue</th><th>Ticket</th></tr>"
+      + out.map(x=>"<tr><td>"+x.pet+"</td><td>"+x.owner+"</td><td>"+x.last+"</td><td>"+x.cycle+" wk</td><td>"+x.overdueDays+"</td><td>$"+x.ticket+"</td></tr>").join("")
+      + "</table>";
+    const top = out[0];
+    document.getElementById('preview').textContent =
+      "Hi "+top.owner.split(" ")[0]+"! It's been a little while since "+top.pet+"'s last groom ("+top.last+"), and most dogs on a "+top.cycle+"-week cycle are due right about now — before matting and nail length make the next visit a bigger job.\n\nWe have openings this week. Just reply YES and we'll find "+top.pet+" a spot.\n\n— Your groomer (sent by SecondSniff™; reply STOP to opt out)";
+  }
+  document.getElementById('report').innerHTML = html;
+}
+document.getElementById('demoBtn').addEventListener('click',()=>analyze(demo));
+document.getElementById('csv').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ const lines=rd.result.trim().split(/\r?\n/).slice(1);
+    analyze(lines.map(l=>l.split(',').map(s=>s.trim()))); };
+  rd.readAsText(f);
+});
+const q = new URLSearchParams(location.search);
+if(q.get('deposit')==='reserved'){
+  document.getElementById('thanks').innerHTML =
+   "<div class='card'><strong>Founding slot reserved.</strong> Your $1 deposit is confirmed by Stripe and is refundable on request. We will email you when your Lapsed-Pet Report run and onboarding are ready.</div>";
+}
+if(q.get('subscribed')==='founding'){
+  document.getElementById('thanks').innerHTML =
+   "<div class='card'><strong>Welcome, founding member.</strong> Your $12/mo founding subscription is confirmed by Stripe. We will email you to collect your client list and run your first reactivation sequence.</div>";
+}
+</script>
+</body>
+</html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
